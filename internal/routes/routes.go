@@ -2,6 +2,7 @@ package routes
 
 import (
 	"nextturn-backend/internal/config"
+	"nextturn-backend/internal/middleware"
 	"nextturn-backend/internal/modules/auth"
 
 	"github.com/labstack/echo/v4"
@@ -9,13 +10,18 @@ import (
 )
 
 func RegisterRoutes(e *echo.Echo, db *gorm.DB, cfg config.Config) {
+	//groups
+	authGroup := e.Group("/api/auth")
+
+	authGroup.Use(middleware.DecryptPayload)
+	authGroup.Use(middleware.RequestLogger)
 	// authRepo := auth.New
 	authRepo := auth.NewAuthRepository(db)
 	authService := auth.NewAuthService(authRepo)
-	authHandler := auth.NewAuthHandler(authService,cfg)
+	authHandler := auth.NewAuthHandler(authService, cfg)
 
 	// Auth routes
-	e.POST("/register", authHandler.Register)
-	e.POST("/login", authHandler.Login)
-	e.POST("/refresToken", authHandler.RefreshToken)
+	authGroup.POST("/register", authHandler.Register)
+	authGroup.POST("/login", authHandler.Login)
+	authGroup.POST("/refreshToken", authHandler.RefreshToken)
 }
