@@ -1,0 +1,20 @@
+{
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "2h87ff.h.filess.io",
+            "port": 3307,
+            "driver": "MySQL",
+            "name": "nextTurn",
+            "database": "nextTurn_connect_severalto",
+            "username": "nextTurn_connect_severalto",
+            "password": "bf2be15274e6c62c673bf0f281526d4d6df7a1da",
+            "group": "nextTurn_connect"
+        }
+    ]
+}
